@@ -1,0 +1,28 @@
+/* Trabajos · patrón del Home y Servicios. Múltiplos de 8. */
+.block { padding-block: var(--space-6) var(--space-8); scroll-margin-top: 96px; }
+.intro { display: grid; gap: var(--space-3); justify-items: center; }
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  margin-top: var(--space-8);
+}
+.reverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.reverse .media { order: -1; }
+.text { display: grid; gap: var(--space-2); justify-items: start; }
+.text > p { max-width: 65ch; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-2); }
+.media { min-width: 0; }
+.slot { aspect-ratio: 4 / 3; width: 100%; }
+
+/* Enlace pendiente (sin destino real todavía) */
+.disabled { text-decoration-style: dashed; cursor: not-allowed; }
+
+.closing { padding-block: var(--space-6) calc(var(--space-12) + var(--space-12)); }
+
+@media (max-width: 860px) {
+  .project, .reverse { grid-template-columns: 1fr; }
+  .reverse .media { order: 0; }
+}

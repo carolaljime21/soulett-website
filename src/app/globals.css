@@ -1,0 +1,276 @@
+/* Soulett Studio · tokens y estilos compartidos.
+   Fuente: soulett-guia-diseno-web.md (v1.1). No agregar colores nuevos. */
+
+:root {
+  /* Paleta */
+  --lemon: #FEFACD;
+  --violet: #5F4A8B;
+  --cream: #FFCD93;
+  --lilac: #7057A3;
+  --brown: #736B71;
+
+  /* Roles */
+  --bg: var(--lemon);
+  --text: var(--violet);
+  --text-soft: var(--brown);
+  --outline: var(--violet);
+  --accent: var(--cream);
+  --focus: var(--lilac);
+
+  /* Botones */
+  --btn-primary-bg: var(--cream);
+  --btn-primary-text: var(--violet);
+  --btn-secondary-bg: var(--violet);
+  --btn-secondary-text: var(--lemon);
+
+  /* Olas */
+
+  /* Tipografía (las familias reales llegan por next/font) */
+  --font-display: var(--font-bagel), "Bagel Fat One", system-ui, sans-serif;
+  --font-body: var(--font-chiron), "Chiron GoRound TC", system-ui, sans-serif;
+  --fs-display: clamp(2.75rem, 1.5rem + 5vw, 4.5rem);
+  --fs-h1: clamp(2.125rem, 1.5rem + 2.5vw, 3rem);
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --fs-body: clamp(1.0625rem, 1rem + .2vw, 1.125rem);
+  --fs-small: .875rem;
+
+  /* Formas */
+  --stroke: 3px solid var(--outline);
+  --radius: 32px;
+  --radius-pill: 999px;
+  --shadow: 6px 6px 0 var(--outline);
+  --shadow-hover: 10px 10px 0 var(--outline);
+  --shadow-sticker: 4px 4px 0 var(--brown);
+
+  /* Espaciado */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  /* Movimiento */
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+
+  /* Layout (múltiplos de 8) */
+  --gutter: clamp(16px, 3vw, 48px);
+}
+
+/* Tema de sección oscura */
+.section--dark {
+  --bg: var(--violet);
+  --text: var(--lemon);
+  --text-soft: var(--lemon);
+  --outline: var(--lemon);
+  --focus: var(--lemon);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--lemon);
+  color: var(--violet);
+  font: 400 var(--fs-body) / 1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Capas sobre el hero fijo (parallax): todo lo que sigue al hero lleva fondo opaco y z-index mayor */
+main > * { position: relative; z-index: 1; }
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Secciones ---------- */
+.section {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+}
+.section--dark { background: var(--violet); }
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.display, .title, .card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+.display { font-size: var(--fs-display); }
+.title { font-size: var(--fs-h1); text-align: center; text-wrap: balance; }
+.card-title { font-size: var(--fs-h2); }
+
+.lead { max-width: 65ch; margin-inline: auto; text-align: center; text-wrap: pretty; }
+.soft { color: var(--text-soft); }
+
+/* ---------- Botones ---------- */
+.btn {
+  --sx: 6px;
+  --btn-bg: var(--btn-primary-bg);
+  --btn-fg: var(--btn-primary-text);
+  --btn-border: var(--violet);
+  --btn-shadow: var(--violet);
+  --btn-ring: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: 700 var(--fs-body) / 1 var(--font-body);
+  padding: 14px 28px;
+  border: 3px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--sx) var(--sx) 0 0 var(--btn-shadow), var(--sx) var(--sx) 0 3px var(--btn-ring);
+  transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) var(--ease-bounce), background-color var(--dur-fast);
+}
+.btn:hover { --sx: 8px; transform: translate(-2px, -2px); }
+.btn:active { --sx: 0px; transform: translate(6px, 6px); }
+.btn svg { width: 24px; height: 24px; flex: none; }
+
+/* Principal sobre Lemon: guía (crema + contorno violeta) */
+/* Principal sobre Ultra Violet: según home.png (lemon, contorno y sombra crema) */
+.section--dark .btn--primary {
+  --btn-bg: var(--lemon);
+  --btn-border: var(--cream);
+  --btn-shadow: var(--cream);
+}
+/* Secundario (guía): violeta + texto lemon; hover lilac */
+.btn--secondary {
+  --btn-bg: var(--btn-secondary-bg);
+  --btn-fg: var(--btn-secondary-text);
+  --btn-border: var(--violet);
+  --btn-shadow: var(--brown);
+}
+.btn--secondary:hover { --btn-bg: var(--lilac); --btn-border: var(--lilac); }
+/* Contorno sobre Ultra Violet (home.png: "Nuestro trabajo") */
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--cream);
+  --btn-border: var(--cream);
+  --btn-shadow: var(--violet);
+  --btn-ring: var(--cream);
+}
+
+/* Enlace de texto con flecha */
+.link {
+  font-weight: 700;
+  color: var(--lilac);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.section--dark .link { color: var(--cream); }
+
+/* ---------- Ola (una sola capa, color de la sección siguiente) ---------- */
+.wave {
+  position: relative;
+  height: clamp(96px, 12vw, 180px);
+  margin-bottom: -1px;
+  overflow: hidden;
+  background: var(--wave-from);
+}
+/* Mismo contorno visto desde el otro lado (violeta → lemon, footer) */
+.wave--flip { transform: rotate(180deg); }
+/* Escala de scroll (wrapper exterior) y desplazamiento derecha→izquierda (track interior, 2 periodos) en capas distintas */
+.wave__scale {
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+}
+.wave__track {
+  width: 200%;
+  height: 100%;
+}
+.wave__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--wave-next);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave__track { animation: wave-drift 30s linear infinite; }
+}
+@keyframes wave-drift { to { transform: translateX(-50%); } }
+
+/* Ola tras el hero: invade el borde inferior del hero (64px) y, con sus fondos opacos, lo cubre al subir (parallax) */
+.wave--overlap { --wave-overlap: 64px; margin-top: calc(-1 * var(--wave-overlap)); background: transparent; }
+
+/* Al hacer scroll la ola se eleva un poco (solo transform); la cresta más alta (16 %, sin cambios) no supera el borde con escala 1.15 */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wave__scale {
+      animation: wave-scroll linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes wave-scroll { to { transform: scaleY(1.15); } }
+
+/* ---------- Flotación ---------- */
+.float { animation: float 5s ease-in-out infinite; }
+.float:nth-child(2n) { animation-delay: -2.5s; }
+.float:nth-child(3n) { animation-duration: 6s; animation-delay: -1.2s; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+/* ---------- Espacios reservados ---------- */
+.slot { position: relative; display: grid; place-items: center; overflow: hidden; }
+.slot--block { background: var(--cream); border-radius: var(--radius); }
+.slot--ghost {
+  border: 2px dashed var(--outline);
+  border-radius: var(--radius);
+  opacity: .55;
+  font-size: var(--fs-small);
+  text-align: center;
+  padding: var(--space-2);
+}
+.slot--circle { background: var(--lemon); border: 8px solid var(--violet); border-radius: 50%; }
+.slot > img { width: 100%; height: 100%; object-fit: contain; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Entradas al hacer scroll (solo transform + opacity) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
