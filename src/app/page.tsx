@@ -5,7 +5,6 @@ import { ServicesTabs } from "@/components/ServicesTabs";
 import { Slot } from "@/components/Slot";
 import { Wave } from "@/components/Wave";
 import { benefits, seo, steps, whatsappHref } from "@/content/site";
-import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./home.module.css";
 import shared from "./shared.module.css";
@@ -123,7 +122,7 @@ export default function Home() {
               <p className="soft">
                 Somos dos personas con tres avatares y muchas ganas de crear. Rinkaku le da forma a cada idea, Kirari le da vida, e Ika es lo que pasa cuando los dos trabajan juntos.
               </p>
-              <Link href="/equipo" className="link">Conoce a Kirari, Rinkaku e Ika →</Link>
+              <Button href="/equipo">Conoce a Kirari, Rinkaku e Ika →</Button>
             </div>
           </Reveal>
 
@@ -136,10 +135,8 @@ export default function Home() {
                 Escríbenos sin compromiso. Te respondemos rápido, sin tecnicismos raros y con muchas ganas de darle alma a tu proyecto.
               </p>
               <div className={shared.ctaLinks}>
-                <Link href="/contacto" className="link">Hablemos →</Link>
-                <a href={whatsappHref} className="link" {...(whatsappHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  Escríbenos por WhatsApp →
-                </a>
+                <Button href="/contacto">Hablemos →</Button>
+                <Button href={whatsappHref} variant="ghost">Escríbenos por WhatsApp →</Button>
               </div>
             </aside>
           </Reveal>

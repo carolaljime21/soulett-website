@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/Button";
 import { PlaneIcon, ServiceIcon } from "@/components/Icons";
@@ -132,7 +131,7 @@ export default function Servicios() {
           <ul className={shared.pills}>
             {index.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} className={shared.pill}>{i.label}</Link>
+                <Button href={i.href}>{i.label}</Button>
               </li>
             ))}
           </ul>
@@ -163,7 +162,7 @@ export default function Servicios() {
                       <p>{b.together.text}</p>
                     </>
                   ) : null}
-                  <Link href={b.link.href} className={`link ${styles.blockLink}`}>{b.link.label} →</Link>
+                  <Button href={b.link.href} className={styles.blockLink}>{b.link.label} →</Button>
                 </Reveal>
                 <Reveal className={styles.blockMedia}>
                   <Slot name={b.slot.name} variant="block" alt={b.slot.alt} className={styles.slot} />
@@ -198,7 +197,7 @@ export default function Servicios() {
             ))}
           </div>
           <div className={styles.center}>
-            <Link href="/contacto" className="link">Quiero mejorar mi posicionamiento →</Link>
+            <Button href="/contacto">Quiero mejorar mi posicionamiento →</Button>
           </div>
         </div>
       </section>
@@ -216,7 +215,7 @@ export default function Servicios() {
             <p className="lead">
               La chispa (escuchamos tu idea), la forma (diseñamos y modelamos) y cobra vida (desarrollamos, animamos, lanzamos y posicionamos).
             </p>
-            <Link href="/equipo" className="link">Conoce al equipo detrás de cada servicio →</Link>
+            <Button href="/equipo">Conoce al equipo detrás de cada servicio →</Button>
           </Reveal>
 
           <Reveal>
@@ -227,9 +226,7 @@ export default function Servicios() {
               </p>
               <div className={shared.ctaLinks}>
                 <Button href="/contacto" icon={<PlaneIcon />}>Pedir mi propuesta</Button>
-                <a href={whatsappHref} className="link" {...(whatsappHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  Escríbenos por WhatsApp →
-                </a>
+                <Button href={whatsappHref} variant="ghost">Escríbenos por WhatsApp →</Button>
               </div>
             </aside>
           </Reveal>

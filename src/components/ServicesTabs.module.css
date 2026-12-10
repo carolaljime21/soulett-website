@@ -20,32 +20,48 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transform: scale(.94);
+  transform: scale(.92);
   transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-bounce), color var(--dur-base) ease .15s;
+  --fill-dur: calc(var(--dur-base) * 1.7);
+  transition: transform var(--dur-base) var(--ease-bounce);
 }
-/* Relleno Lemon que avanza de izquierda a derecha con borde en onda (máscara alfa) */
-.tab::before {
+/* Relleno Lemon: capa completa (invisible en reposo, sin sangrado por antialiasing) + «agujero» ovalado Ultra Violet (color de la sección) que se cierra hacia el centro al seleccionar (solo transform + opacity) */
+.tab::before,
+.tab::after {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(100% + 24px);
   z-index: -1;
-  background: var(--lemon);
-  transform: translateX(-100%);
-  transition: transform .5s ease;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='48' viewBox='0 0 24 48'%3E%3Cpath d='M0 0H14C22 12 6 36 14 48H0Z' fill='black'/%3E%3C/svg%3E"), linear-gradient(black, black);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='48' viewBox='0 0 24 48'%3E%3Cpath d='M0 0H14C22 12 6 36 14 48H0Z' fill='black'/%3E%3C/svg%3E"), linear-gradient(black, black);
-  -webkit-mask-size: 24px 48px, calc(100% - 24px) 100%;
-  mask-size: 24px 48px, calc(100% - 24px) 100%;
-  -webkit-mask-position: right top, left top;
-  mask-position: right top, left top;
-  -webkit-mask-repeat: repeat-y, no-repeat;
-  mask-repeat: repeat-y, no-repeat;
+  pointer-events: none;
 }
-.tab[aria-selected="true"] { color: var(--violet); transform: scale(1.06); }
-.tab[aria-selected="true"]::before { transform: translateX(0); }
-.tab:hover:not([aria-selected="true"]) .num { transform: translateY(-2px) rotate(-3deg); }
+.tab::before {
+  inset: 0;
+  background: var(--lemon);
+  opacity: 0;
+}
+.tab::after {
+  top: 50%;
+  left: 50%;
+  width: 128%;
+  aspect-ratio: 2.4 / 1;
+  border-radius: 50%;
+  background: var(--violet);
+  transform: translate(-50%, -50%) scale(1);
+}
+/* El efecto existe solo al seleccionar: las transiciones viven en el estado seleccionado; al deseleccionar todo vuelve al instante (salvo la escala) */
+.tab[aria-selected="true"] {
+  color: var(--violet);
+  transform: scale(1.12);
+  transition: transform var(--dur-base) var(--ease-bounce), color var(--dur-fast) ease calc(var(--dur-fast) * .25);
+}
+.tab[aria-selected="true"]::before { opacity: 1; }
+.tab[aria-selected="true"]::after {
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--fill-dur) cubic-bezier(.2, .8, .2, 1);
+}
+/* Hover (solo no seleccionadas): solo se pinta el número (mismo relleno que en seleccionado) */
+@media (hover: hover) {
+  .tab:hover:not([aria-selected="true"]) .num { background: var(--cream); color: var(--violet); border-color: var(--violet); box-shadow: 3px 3px 0 var(--violet); transform: translateY(-2px) rotate(-3deg); }
+}
 .num {
   display: grid;
   place-items: center;
@@ -57,7 +73,7 @@
   border: 3px solid var(--lemon);
   border-radius: 50%;
   box-shadow: 3px 3px 0 var(--lemon);
-  transition: transform var(--dur-base) var(--ease-bounce);
+  transition: transform var(--dur-base) var(--ease-bounce), background-color var(--dur-base), color var(--dur-base), border-color var(--dur-base), box-shadow var(--dur-base);
 }
 .tab[aria-selected="true"] .num { background: var(--cream); color: var(--violet); border-color: var(--violet); box-shadow: 3px 3px 0 var(--violet); }
 .label { font: 400 var(--fs-h2) / 1.1 var(--font-display); letter-spacing: -0.01em; }
@@ -80,6 +96,7 @@
 
 @media (max-width: 860px) {
   .wrap { grid-template-columns: 1fr; gap: var(--space-6); }
+  .tab { max-width: calc(100% / 1.12); }
   .num { width: 48px; height: 48px; }
   .card { padding: var(--space-6) var(--space-3); min-height: 0; box-shadow: 10px 10px 0 var(--cream); }
 }

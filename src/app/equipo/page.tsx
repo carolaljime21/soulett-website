@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/Button";
 import { FlipCard } from "@/components/FlipCard";
@@ -119,7 +118,7 @@ export default function Equipo() {
             <p className="lead">
               Kirari y Rinkaku trabajan en paralelo desde el inicio: mientras uno estructura y programa, el otro diseña, modela y anima. Ika es justo eso: los dos juntos. El resultado es un proyecto coherente, sin teléfono descompuesto entre proveedores.
             </p>
-            <Link href="/trabajos" className="link">Mira lo que hemos creado juntos →</Link>
+            <Button href="/trabajos">Mira lo que hemos creado juntos →</Button>
           </Reveal>
 
           <Reveal>
@@ -130,8 +129,8 @@ export default function Equipo() {
               </p>
               <Button href="/contacto" icon={<PlaneIcon />}>Hablar con el equipo</Button>
               <div className={styles.social}>
-                <a href={instagramHref} className="link" target="_blank" rel="noopener noreferrer">Síguenos en Instagram →</a>
-                <a href={tiktokHref} className="link" target="_blank" rel="noopener noreferrer">Síguenos en TikTok →</a>
+                <Button href={instagramHref} variant="ghost">Síguenos en Instagram →</Button>
+                <Button href={tiktokHref} variant="ghost">Síguenos en TikTok →</Button>
               </div>
             </aside>
           </Reveal>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /** Morph SMIL del trazo; se omite si el usuario prefiere reducir el movimiento (el path queda con la primera forma). */
-export function WaveMotion({ values, keySplines }: { values: string; keySplines: string }) {
+export function WaveMotion({ values }: { values: string }) {
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -18,11 +18,10 @@ export function WaveMotion({ values, keySplines }: { values: string; keySplines:
   return (
     <animate
       attributeName="d"
-      dur="5.4s"
+      dur="3.8s"
       repeatCount="indefinite"
-      calcMode="spline"
+      calcMode="linear"
       values={values}
-      keySplines={keySplines}
     />
   );
 }

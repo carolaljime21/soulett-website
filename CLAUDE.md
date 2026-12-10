@@ -31,6 +31,13 @@ Si dos fuentes se contradicen: la imagen manda en estructura, la guía manda en 
 - Casi sin bordes rectos: blobs, bordes curvos, UNA ola vectorial animada entre secciones (un solo `<path>` del color de la sección siguiente, con morph SMIL del trazo entre 3-4 formas y desplazamiento continuo y lento (30 s) de derecha a izquierda (CSS `transform`, 2 periodos, ~2 crestas anchas visibles); la ola tras el hero se sobrepone 64px al hero, que queda `sticky` de fondo (parallax CSS); decisión del usuario, sustituye las 3 capas). Se pausa con `prefers-reduced-motion` (componente cliente mínimo `WaveMotion`).
 - Herramienta más ligera por efecto: CSS puro > CSS keyframes > Motion (`LazyMotion` + `m`, nunca `motion.div`) > GSAP > R3F/Lottie. Animar solo `transform` y `opacity` (excepción: el morph SMIL del trazo `d` de la ola).
 - Respetar siempre `prefers-reduced-motion`.
+- Margen lateral único: `--page-gutter` (clamp(24px, 4.5vw, 72px)) vía `.container`; todas las secciones, footer y bloques lo usan; no definir márgenes laterales sueltos.
+
+### Botones
+- **Todo CTA o enlace-botón del sitio** usa el componente `Button` (`.btn` + variante, `src/components/Button.tsx`), igual que el Home: píldora, contorno 3px, sombra dura 6px, hover, active y foco. Admite enlace interno, externo, destino pendiente (`disabled`, atenuado y no enfocable) y `<button type="submit">`.
+- **Prohibido** como CTA: enlaces de texto con subrayado y flecha (`.link`, eliminado) y píldoras planas con otro efecto (`.pill`, eliminada).
+- Variante según el fondo, sin repetir el color de fondo de la sección (colores y pares prohibidos: ver «Color»): sobre **Lemon**, `primary` (crema con contorno Ultra Violet) o `secondary` (violeta); sobre **Violet** (`.section--dark` y paneles `.cta`), `primary` (lemon con contorno y sombra crema, automático) o `ghost` (contorno crema). `secondary` nunca sobre Violet. Dentro de una card Lemon, `secondary`.
+- Excluidos salvo decisión del usuario: nav de `Header` y `Footer`, pestañas de `ServicesTabs` y `FlipCard`.
 
 ### Accesibilidad y rendimiento
 - Contraste AA mínimo. Decoración con `aria-hidden="true"`. Todo texto informativo en HTML real (nunca dentro de imágenes).

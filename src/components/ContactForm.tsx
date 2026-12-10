@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/Button";
 import { PlaneIcon } from "@/components/Icons";
 import styles from "./ContactForm.module.css";
 
@@ -159,10 +160,7 @@ export function ContactForm({ whatsappHref }: { whatsappHref: string }) {
       </div>
 
       <div className={styles.actions}>
-        <button type="submit" className="btn btn--primary" disabled={sending} aria-disabled={sending}>
-          <span>Enviar mi chispa</span>
-          <PlaneIcon />
-        </button>
+        <Button type="submit" disabled={sending} icon={<PlaneIcon />}>Enviar mi chispa</Button>
       </div>
 
       <div role="status" className={status === "success" ? styles.success : styles.live}>
@@ -172,7 +170,7 @@ export function ContactForm({ whatsappHref }: { whatsappHref: string }) {
         {status === "error" ? (
           <>
             {MSG_ERROR}{" "}
-            <a href={whatsappHref} className="link">Escríbenos por WhatsApp →</a>
+            <Button href={whatsappHref} variant="secondary">Escríbenos por WhatsApp →</Button>
           </>
         ) : null}
       </div>

@@ -5,23 +5,8 @@
 .pageHero h1 { max-width: 18ch; margin-inline: auto; text-align: center; text-wrap: balance; }
 .pageHero .lead { margin-top: var(--space-3); }
 
-/* ---- Pills-ancla (enlaces) ---- */
-.pills { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 24px;
-  font: 700 var(--fs-body) / 1.2 var(--font-body);
-  color: var(--violet);
-  background: var(--cream);
-  border: var(--stroke);
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  box-shadow: 4px 4px 0 var(--outline);
-  transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) var(--ease-bounce);
-}
-.pill:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--outline); }
-.pill:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--outline); }
+/* ---- Botones-ancla (Button) ---- */
+.pills { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 
 /* ---- Cards blob ---- */
 .blob {
@@ -51,6 +36,7 @@
   border: 3px solid var(--violet);
   border-radius: var(--radius);
   box-shadow: 6px 6px 0 var(--cream);
+  --focus: var(--lilac);
 }
 
 /* ---- Panel CTA ---- */
@@ -67,8 +53,8 @@
   background: var(--violet);
   border-radius: 96px 0 96px 0;
   --outline: var(--lemon);
+  --focus: var(--lemon);
 }
-.cta :global(.link) { color: var(--cream); }
 .ctaLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-6); }
 .ctaCircleTop, .ctaCircleBottom { position: absolute; aspect-ratio: 1; }
 .ctaCircleTop { width: 14%; top: -5%; right: -3%; }

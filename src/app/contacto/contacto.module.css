@@ -16,8 +16,8 @@
 .way { height: 100%; }
 .way p { max-width: 65ch; }
 .way ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
-.way a { display: inline-flex; align-items: center; gap: var(--space-1); }
-.way a svg { width: 24px; height: 24px; flex: none; }
+.way .btn { justify-self: start; max-width: 100%; }
+.way .btn span { min-width: 0; overflow-wrap: anywhere; }
 
 .iconChip {
   display: grid;
@@ -30,9 +30,6 @@
   border-radius: 50%;
 }
 .iconChip svg { width: 32px; height: 32px; }
-
-/* Los enlaces de las cards van sobre Lemon: lilac */
-.way :global(.link) { color: var(--lilac); }
 
 .closing { padding-block: var(--space-6) calc(var(--space-12) + var(--space-12)); }
 .faq { display: grid; gap: var(--space-4); width: min(100%, 880px); margin-inline: auto; }

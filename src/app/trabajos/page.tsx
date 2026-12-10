@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/Button";
 import { PlaneIcon } from "@/components/Icons";
@@ -53,19 +52,8 @@ const blocks: Block[] = [
 ];
 
 /** Enlace a una página de detalle o sitio externo. Sin destino real (placeholder) se muestra deshabilitado. */
-function ProjectLink({ href, children }: { href: string; children: string }) {
-  if (!href) {
-    return (
-      <a className={`link ${styles.disabled}`} role="link" aria-disabled="true">
-        {children} →
-      </a>
-    );
-  }
-  return href.startsWith("http") ? (
-    <a href={href} className="link" target="_blank" rel="noopener noreferrer">{children} →</a>
-  ) : (
-    <Link href={href} className="link">{children} →</Link>
-  );
+function ProjectLink({ href, children, variant }: { href: string; children: string; variant?: "primary" | "ghost" }) {
+  return <Button href={href} variant={variant} disabled={!href}>{children} →</Button>;
 }
 
 const caseHref = (slug: string) => (slug ? `/trabajos/${slug}` : "");
@@ -89,7 +77,7 @@ export default function Trabajos() {
           <ul className={shared.pills}>
             {index.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} className={shared.pill}>{i.label}</Link>
+                <Button href={i.href}>{i.label}</Button>
               </li>
             ))}
           </ul>
@@ -123,7 +111,7 @@ export default function Trabajos() {
                       {b.id === "web" ? (
                         <>
                           <ProjectLink href={caseHref(p.slug)}>Ver caso completo</ProjectLink>
-                          <ProjectLink href={p.siteUrl ?? ""}>Visitar sitio</ProjectLink>
+                          <ProjectLink href={p.siteUrl ?? ""} variant="ghost">Visitar sitio</ProjectLink>
                         </>
                       ) : null}
                       {b.id === "motion" ? <ProjectLink href={caseHref(p.slug)}>Ver animación</ProjectLink> : null}
@@ -145,7 +133,7 @@ export default function Trabajos() {
                       </p>
                       <div className={shared.ctaLinks}>
                         <Button href="/contacto" icon={<PlaneIcon />}>Quiero mi proyecto</Button>
-                        <Link href="/equipo" className="link">Conoce al equipo →</Link>
+                        <Button href="/equipo" variant="ghost">Conoce al equipo →</Button>
                       </div>
                     </aside>
                   </Reveal>

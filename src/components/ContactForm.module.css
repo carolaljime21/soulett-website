@@ -54,16 +54,17 @@
 .chip label {
   display: inline-flex;
   align-items: center;
-  padding: 8px 24px;
+  padding: 14px 28px;
   font: 700 var(--fs-body) / 1.2 var(--font-body);
   color: var(--violet);
   background: var(--cream);
   border: 3px solid var(--violet);
   border-radius: var(--radius-pill);
-  box-shadow: 4px 4px 0 var(--brown);
+  box-shadow: 6px 6px 0 var(--violet);
   transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) var(--ease-bounce);
 }
-.chip input:hover + label { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--brown); }
+.chip input:hover + label { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--violet); }
+.chip input:active + label { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--violet); }
 .chip input:checked + label { color: var(--lemon); background: var(--violet); }
 .chip input:checked + label::before { content: "✓"; margin-right: 8px; }
 .chip input:focus-visible + label { outline: 3px solid var(--lilac); outline-offset: 3px; }
@@ -72,7 +73,7 @@
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .actions { display: flex; justify-content: center; margin-top: var(--space-1); }
-.actions button:disabled { cursor: progress; opacity: .7; }
+.actions button:disabled { cursor: progress; }
 
 /* Regiones vivas: siempre presentes en el DOM (accesibles); vacías no ocupan espacio */
 .live { min-height: 0; }
@@ -84,7 +85,6 @@
 }
 .success { background: var(--cream); }
 .failure { background: var(--lemon); border-style: dashed; }
-.failure :global(.link) { color: var(--lilac); }
 
 @media (max-width: 860px) {
   .form { padding: var(--space-4) var(--space-3); }

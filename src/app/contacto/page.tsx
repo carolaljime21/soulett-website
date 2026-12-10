@@ -37,8 +37,6 @@ const faqs = [
   },
 ];
 
-const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
-
 /**
  * Secuencia (3 secciones, alterna Lemon/Violet/Lemon; el footer queda en Violet):
  * Hero + formulario L · Otras formas V · Preguntas frecuentes + CTA L
@@ -71,7 +69,7 @@ export default function Contacto() {
                 <span className={styles.iconChip} aria-hidden="true"><WhatsAppIcon /></span>
                 <h3 className="card-title">WhatsApp</h3>
                 <p>La forma más rápida de hablar con nosotros.</p>
-                <a href={whatsappHref} className="link" {...external(whatsappHref)}>Escríbenos por WhatsApp →</a>
+                <Button href={whatsappHref} variant="secondary" icon={<WhatsAppIcon />}>Escríbenos por WhatsApp →</Button>
               </article>
             </Reveal>
             <Reveal>
@@ -79,7 +77,7 @@ export default function Contacto() {
                 <span className={styles.iconChip} aria-hidden="true"><MailIcon /></span>
                 <h3 className="card-title">Correo</h3>
                 <p>Para propuestas, briefs o cuando quieras contarnos todo con calma.</p>
-                <a href={`mailto:${site.email}`} className="link">{site.email}</a>
+                <Button href={`mailto:${site.email}`} variant="secondary" icon={<MailIcon />}>{site.email}</Button>
               </article>
             </Reveal>
             <Reveal>
@@ -88,14 +86,10 @@ export default function Contacto() {
                 <p>Mira a Kirari, Rinkaku e Ika en acción y entérate de lo que estamos creando.</p>
                 <ul>
                   <li>
-                    <a href={`https://instagram.com/${site.instagram}`} className="link" target="_blank" rel="noopener noreferrer">
-                      <InstagramIcon /> Instagram
-                    </a>
+                    <Button href={`https://instagram.com/${site.instagram}`} variant="secondary" icon={<InstagramIcon />}>Instagram</Button>
                   </li>
                   <li>
-                    <a href={`https://tiktok.com/@${site.tiktok}`} className="link" target="_blank" rel="noopener noreferrer">
-                      <TikTokIcon /> TikTok
-                    </a>
+                    <Button href={`https://tiktok.com/@${site.tiktok}`} variant="secondary" icon={<TikTokIcon />}>TikTok</Button>
                   </li>
                 </ul>
               </article>

@@ -2,7 +2,7 @@
 .inner {
   background: var(--violet);
   color: var(--lemon);
-  padding: var(--space-8) var(--gutter) 0;
+  padding: var(--space-8) var(--page-gutter) 0;
   display: grid;
   justify-items: center;
   gap: var(--space-6);
@@ -45,7 +45,7 @@
 
 .legal {
   margin: 0;
-  padding: var(--space-1) var(--gutter);
+  padding: var(--space-1) var(--page-gutter);
   text-align: center;
   font-size: var(--fs-small);
   font-weight: 700;
